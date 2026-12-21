@@ -4,6 +4,7 @@ namespace Contributte\Crafter\Template;
 
 use Latte\ContentType;
 use Latte\Engine;
+use Latte\Feature;
 use Latte\Loaders\StringLoader;
 use Nette\Utils\FileSystem;
 
@@ -16,8 +17,8 @@ final class TemplateRenderer
 	{
 		$this->latte = new Engine();
 		$this->latte->setLoader(new StringLoader());
-		$this->latte->setStrictTypes();
-		$this->latte->setStrictParsing();
+		$this->latte->setFeature(Feature::StrictTypes);
+		$this->latte->setFeature(Feature::StrictParsing);
 		$this->latte->setContentType(ContentType::Text);
 	}
 

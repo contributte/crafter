@@ -8,6 +8,9 @@ use Nette\DI\Container;
 final class BetterContainer extends Container
 {
 
+	/**
+	 * @param class-string $class
+	 */
 	public function service(string $class, Closure $factory): void
 	{
 		$this->addService($class, fn () => $this->callMethod($factory));
